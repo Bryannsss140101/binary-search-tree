@@ -70,15 +70,6 @@ cmake --build build
 ctest --test-dir build
 ```
 
-## Project structure
-
-```text
-include/bst   Library
-examples      Console example
-tests         Tests
-web           Browser demo
-```
-
 ## License
 
 Released under the [MIT License](LICENSE).
