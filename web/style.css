@@ -22,7 +22,7 @@ body {
   height: 100dvh;
   background: var(--canvas);
   color: var(--text);
-  font: 13px/1.5 "JetBrainsMono Nerd Font", "JetBrains Mono", Consolas, Menlo, monospace;
+  font: 15px/1.4 Consolas, Inconsolata, Menlo, monospace;
 }
 
 aside {
@@ -34,8 +34,8 @@ aside {
 }
 aside > * { padding: 20px 24px 24px; border-bottom: 1px solid var(--border); }
 
-h1 { padding-block: 20px; font-size: 16px; font-weight: 600; }
-h2 { margin-bottom: 12px; font-size: 13px; font-weight: 600; }
+h1 { padding-block: 20px; font-size: 18px; font-weight: 700; }
+h2 { margin-bottom: 12px; font-size: 15px; font-weight: 700; }
 footer { margin-top: auto; padding-block: 16px; border-top: 1px solid var(--border); border-bottom: 0; }
 a { color: var(--muted); text-underline-offset: 3px; }
 a:hover { color: var(--text); }
@@ -57,7 +57,7 @@ button { padding: 0; cursor: pointer; }
 button:hover { background: var(--canvas); }
 button:disabled { background: none; color: var(--muted); opacity: .5; cursor: default; }
 button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
-button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
 button.primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
@@ -67,10 +67,10 @@ main { display: flex; flex-direction: column; min-width: 0; padding: 24px 32px; 
 #message:not(:empty) { margin-top: 12px; }
 
 #tree { flex: 0 1 auto; min-height: 0; width: 100%; margin: 24px auto; }
-#values { min-height: 28px; font-size: 16px; text-align: center; word-spacing: .2em; }
+#values { min-height: 28px; font-size: 18px; text-align: center; word-spacing: .2em; }
 line { stroke: var(--line); stroke-width: 1.5; }
 circle { fill: var(--node); stroke: var(--line); stroke-width: 1.5; }
-text { fill: var(--text); font-size: 14px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+text { fill: var(--text); font-size: 16px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
 .path line, .path circle { stroke: var(--accent); stroke-width: 2.5; }
 .target circle { fill: var(--accent); }
 .target text { fill: var(--on-accent); }
