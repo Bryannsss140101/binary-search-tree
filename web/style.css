@@ -38,7 +38,8 @@ footer { margin-top: auto; padding-block: 16px; border-top: 1px solid var(--bord
 a { color: var(--muted); font-size: 14px; text-underline-offset: 3px; }
 a:hover { color: var(--text); }
 
-.buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.buttons { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+input { margin-bottom: 8px; }
 
 input, button {
   width: 100%;
@@ -52,11 +53,10 @@ input, button {
 input { padding: 0 12px; }
 button { padding: 0; cursor: pointer; }
 button:hover { background: var(--canvas); }
+button:disabled { background: none; color: var(--muted); opacity: .5; cursor: default; }
+button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
 button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 button.primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
-dt { font-size: 14px; font-weight: 600; }
-dd { min-height: 21px; margin: 2px 0 14px; color: var(--muted); }
-dd:last-child { margin-bottom: 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 main { display: flex; flex-direction: column; min-width: 0; padding: 24px 32px; }
@@ -64,7 +64,8 @@ main { display: flex; flex-direction: column; min-width: 0; padding: 24px 32px; 
 #result { font-size: 18px; }
 #info { color: var(--muted); white-space: nowrap; }
 
-#tree { flex: 1; min-height: 0; width: 100%; margin-top: 24px; }
+#tree { flex: 0 1 auto; min-height: 0; width: 100%; margin: 24px 0; }
+#values { min-height: 28px; font-size: 20px; text-align: center; word-spacing: .4em; }
 line { stroke: var(--text); stroke-width: 1.5; }
 circle { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
 text { fill: var(--text); font-size: 15px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
@@ -77,5 +78,5 @@ text { fill: var(--text); font-size: 15px; font-weight: 600; text-anchor: middle
   aside { border-right: 0; border-bottom: 1px solid var(--border); }
   aside > * { padding: 16px 20px; }
   footer { border: 0; }
-  main { height: 360px; padding: 20px; }
+  main { min-height: 400px; padding: 20px; }
 }

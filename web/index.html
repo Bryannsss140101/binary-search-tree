@@ -21,14 +21,21 @@
       </div>
     </form>
 
-    <dl>
-      <dt>Inorder</dt><dd></dd>
-      <dt>Preorder</dt><dd></dd>
-      <dt>Postorder</dt><dd></dd>
-    </dl>
+    <section aria-labelledby="traversal">
+      <h2 id="traversal">Traversal</h2>
+      <div class="buttons">
+        <button data-order="0">Inorder</button>
+        <button data-order="1">Preorder</button>
+        <button data-order="2">Postorder</button>
+      </div>
+    </section>
 
-    <section>
-      <button id="random">Random tree</button>
+    <section aria-labelledby="new">
+      <h2 id="new">New tree</h2>
+      <div class="buttons">
+        <button id="random">Random tree</button>
+        <button id="empty">Empty tree</button>
+      </div>
     </section>
 
     <footer><a href="https://github.com/Bryannsss140101/BinarySearchTree">View on GitHub</a></footer>
@@ -40,6 +47,7 @@
       <span id="info"></span>
     </div>
     <svg id="tree" role="img" preserveAspectRatio="xMidYMin"></svg>
+    <p id="values" aria-live="polite"></p>
   </main>
   <script type="module" src="app.js"></script>
 </body>
