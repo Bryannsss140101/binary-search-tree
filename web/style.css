@@ -38,19 +38,25 @@ footer { margin-top: auto; padding-block: 16px; border-top: 1px solid var(--bord
 a { color: var(--muted); font-size: 14px; text-underline-offset: 3px; }
 a:hover { color: var(--text); }
 
-.field { display: grid; grid-template-columns: 1fr 96px; gap: 8px; margin-bottom: 8px; }
-.group { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--border); border-radius: var(--radius); }
-.group button { height: calc(var(--control) - 2px); border-radius: 5px; }
-.group button + button { border-left: 1px solid var(--border); border-start-start-radius: 0; border-end-start-radius: 0; }
-.group button:not(:last-child) { border-start-end-radius: 0; border-end-end-radius: 0; }
+.buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
 
-input, button { width: 100%; height: var(--control); border: 0; border-radius: var(--radius); font: inherit; color: var(--text); }
-input { padding: 0 12px; background: var(--surface); border: 1px solid var(--border); }
-button { padding: 0; background: none; cursor: pointer; }
+input, button {
+  width: 100%;
+  height: var(--control);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+input { padding: 0 12px; }
+button { padding: 0; cursor: pointer; }
 button:hover { background: var(--canvas); }
-button:disabled { background: none; color: var(--muted); opacity: .6; cursor: default; }
-button.primary { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 button.primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
+dt { font-size: 14px; font-weight: 600; }
+dd { min-height: 21px; margin: 2px 0 14px; color: var(--muted); }
+dd:last-child { margin-bottom: 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 main { display: flex; flex-direction: column; min-width: 0; padding: 24px 32px; }

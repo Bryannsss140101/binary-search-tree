@@ -13,31 +13,22 @@
 
     <form id="form">
       <h2><label for="value">Value</label></h2>
-      <div class="field">
-        <input id="value" type="number" min="0" max="999" value="43" required>
+      <input id="value" type="number" min="0" max="999" value="43" required>
+      <div class="buttons">
         <button class="primary" value="insert">Insert</button>
-      </div>
-      <div class="group">
         <button value="search">Search</button>
         <button value="remove">Remove</button>
       </div>
     </form>
 
-    <section aria-labelledby="traversal">
-      <h2 id="traversal">Traversal</h2>
-      <div class="group">
-        <button data-order="0">Inorder</button>
-        <button data-order="1">Preorder</button>
-        <button data-order="2">Postorder</button>
-      </div>
-    </section>
+    <dl>
+      <dt>Inorder</dt><dd></dd>
+      <dt>Preorder</dt><dd></dd>
+      <dt>Postorder</dt><dd></dd>
+    </dl>
 
-    <section aria-labelledby="new">
-      <h2 id="new">New tree</h2>
-      <div class="group">
-        <button id="random">Random</button>
-        <button id="empty">Empty</button>
-      </div>
+    <section>
+      <button id="random">Random tree</button>
     </section>
 
     <footer><a href="https://github.com/Bryannsss140101/BinarySearchTree">View on GitHub</a></footer>

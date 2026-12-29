@@ -30,6 +30,12 @@ function layout() {
   return items;
 }
 
+function traversal(order) {
+  const length = bst.traverse(order);
+  const text = new TextDecoder().decode(new Uint8Array(bst.memory.buffer, bst.output(), length));
+  return text.split(": ")[1].trim();
+}
+
 function show(message, path = [], target = 0) {
   const items = layout();
   const state = ({ node }) => `${path.includes(node) ? "path" : ""} ${node === target ? "target" : ""}`;
@@ -47,9 +53,7 @@ function show(message, path = [], target = 0) {
 
   $("result").textContent = message;
   $("info").textContent = `Nodes: ${bst.size()}, height: ${bst.height()}`;
-  for (const button of document.querySelectorAll("[value=search], [value=remove], [data-order], #empty")) {
-    button.disabled = bst.size() === 0;
-  }
+  document.querySelectorAll("dd").forEach((item, order) => { item.textContent = traversal(order); });
 }
 
 const actions = {
@@ -69,10 +73,10 @@ const actions = {
   },
 };
 
-function build(values, message) {
+function build(values) {
   bst.reset();
   values.forEach((value) => bst.insert(value));
-  show(message);
+  show("");
 }
 
 $("form").addEventListener("submit", (event) => {
@@ -80,20 +84,11 @@ $("form").addEventListener("submit", (event) => {
   actions[event.submitter?.value ?? "insert"]($("value").valueAsNumber);
 });
 
-for (const button of document.querySelectorAll("[data-order]")) {
-  button.addEventListener("click", () => {
-    const length = bst.traverse(Number(button.dataset.order));
-    show(new TextDecoder().decode(new Uint8Array(bst.memory.buffer, bst.output(), length)).trim());
-  });
-}
-
 $("random").addEventListener("click", () => {
   const values = new Set();
   while (values.size < 15) values.add(1 + Math.floor(Math.random() * 99));
-  build([...values], "Random tree");
+  build([...values]);
 });
 
-$("empty").addEventListener("click", () => build([], "Empty tree"));
-
-build([50, 25, 75, 12, 37, 62, 87, 6, 18, 31, 43, 56, 68, 81, 93], "");
+build([50, 25, 75, 12, 37, 62, 87, 6, 18, 31, 43, 56, 68, 81, 93]);
 actions.search(43);
