@@ -1,0 +1,34 @@
+// Minimal <iostream> for WebAssembly
+#pragma once
+
+namespace std {
+struct ostream {
+    char buffer[4096];
+    int length = 0;
+
+    void put(char c) {
+        if (length < static_cast<int>(sizeof buffer))
+            buffer[length++] = c;
+    }
+
+    ostream &operator<<(const char *text) {
+        while (*text)
+            put(*text++);
+        return *this;
+    }
+
+    ostream &operator<<(int value) {
+        unsigned rest = value < 0 ? 0u - static_cast<unsigned>(value) : static_cast<unsigned>(value);
+        char digits[10];
+        int n = 0;
+        do digits[n++] = static_cast<char>('0' + rest % 10); while (rest /= 10);
+        if (value < 0)
+            put('-');
+        while (n)
+            put(digits[--n]);
+        return *this;
+    }
+};
+
+inline ostream cout;
+}

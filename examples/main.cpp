@@ -1,6 +1,5 @@
 #include <iostream>
-#include <conio.h>
-#include "src/bst/BST.h"
+#include <bst/BST.h>
 
 using namespace std;
 
@@ -39,6 +38,9 @@ int main() {
     // Postorder
     tree.postorder();
 
-    _getch();
+    // Remove
+    cout << "Remove (6): " << tree.remove(6) << endl;
+    tree.inorder();
+
     return 0;
 }

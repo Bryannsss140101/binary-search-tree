@@ -18,9 +18,9 @@ struct Node {
     }
 
     friend std::ostream &operator<<(std::ostream &os, const Node *other) {
-        const auto aux = other == nullptr ? T(-1) : other->data;
-        os << aux;
-        return os;
+        if (other == nullptr)
+            return os << "null";
+        return os << other->data;
     }
 };
 
