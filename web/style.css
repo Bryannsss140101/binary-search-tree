@@ -17,13 +17,12 @@
 
 body {
   display: grid;
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: 344px 1fr;
   grid-template-rows: minmax(0, 1fr);
   height: 100dvh;
   background: var(--canvas);
   color: var(--text);
-  font: 15px/1.4 "Segoe UI", system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
+  font: 13px/1.5 "JetBrainsMono Nerd Font", "JetBrains Mono", Consolas, Menlo, monospace;
 }
 
 aside {
@@ -35,10 +34,10 @@ aside {
 }
 aside > * { padding: 20px 24px 24px; border-bottom: 1px solid var(--border); }
 
-h1 { padding-block: 20px; font-size: 18px; font-weight: 600; }
-h2 { margin-bottom: 12px; font-size: 14px; font-weight: 600; }
+h1 { padding-block: 20px; font-size: 16px; font-weight: 600; }
+h2 { margin-bottom: 12px; font-size: 13px; font-weight: 600; }
 footer { margin-top: auto; padding-block: 16px; border-top: 1px solid var(--border); border-bottom: 0; }
-a { color: var(--muted); font-size: 14px; text-underline-offset: 3px; }
+a { color: var(--muted); text-underline-offset: 3px; }
 a:hover { color: var(--text); }
 
 .buttons { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
@@ -64,14 +63,14 @@ button.primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--t
 
 main { display: flex; flex-direction: column; min-width: 0; padding: 24px 32px; }
 #info { color: var(--muted); text-align: right; }
-#message { color: var(--muted); font-size: 14px; }
+#message { color: var(--muted); }
 #message:not(:empty) { margin-top: 12px; }
 
 #tree { flex: 0 1 auto; min-height: 0; width: 100%; margin: 24px auto; }
-#values { min-height: 28px; font-size: 18px; text-align: center; word-spacing: .4em; }
+#values { min-height: 28px; font-size: 16px; text-align: center; word-spacing: .2em; }
 line { stroke: var(--line); stroke-width: 1.5; }
 circle { fill: var(--node); stroke: var(--line); stroke-width: 1.5; }
-text { fill: var(--text); font-size: 15px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+text { fill: var(--text); font-size: 14px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
 .path line, .path circle { stroke: var(--accent); stroke-width: 2.5; }
 .target circle { fill: var(--accent); }
 .target text { fill: var(--on-accent); }
