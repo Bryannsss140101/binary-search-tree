@@ -2,6 +2,7 @@ const { instance } = await WebAssembly.instantiate(await (await fetch("bst.wasm"
 const bst = instance.exports;
 
 const MAX_NODES = 31;
+const MAX_SCALE = 1.15;
 const $ = (id) => document.getElementById(id);
 const orders = document.querySelectorAll("[data-order]");
 let playing = null;
@@ -39,7 +40,7 @@ function traversal(order) {
 }
 
 async function play(button) {
-  show(button.textContent);
+  show("");
   const run = playing = {};
   button.setAttribute("aria-pressed", true);
   const values = traversal(Number(button.dataset.order));
@@ -64,12 +65,13 @@ function show(message, path = [], target = 0) {
   $("tree").innerHTML = lines.join("") + nodes.join("");
 
   const span = Math.max(0, items.length - 1) * 44;
-  const width = Math.max(560, span + 48);
-  const height = Math.max(216, ...items.map((item) => item.y)) + 48;
-  $("tree").setAttribute("viewBox", `${(span - width) / 2} -24 ${width} ${height}`);
+  const width = span + 48;
+  const height = Math.max(0, ...items.map((item) => item.y)) + 48;
+  $("tree").setAttribute("viewBox", `-24 -24 ${width} ${height}`);
+  $("tree").style.maxWidth = `${width * MAX_SCALE}px`;
   $("tree").setAttribute("aria-label", `Tree with ${bst.size()} nodes`);
 
-  $("result").textContent = message;
+  $("message").textContent = message;
   $("info").textContent = `Nodes: ${bst.size()}, height: ${bst.height()}`;
   $("values").textContent = "";
   for (const button of document.querySelectorAll("[data-order], #empty")) button.disabled = bst.size() === 0;
@@ -81,15 +83,14 @@ const actions = {
     if (bst.search(value)) return show(`${value} is already in the tree`, pathTo(value), bst.search(value));
     if (bst.size() === MAX_NODES) return show(`The tree is limited to ${MAX_NODES} nodes`);
     bst.insert(value);
-    show(`Inserted ${value}`, pathTo(value), bst.search(value));
+    show("", pathTo(value), bst.search(value));
   },
   search(value) {
-    const path = pathTo(value);
     const node = bst.search(value);
-    show(node ? `Found ${value} after visiting ${path.length} of ${bst.size()} nodes` : `${value} is not in the tree`, path, node);
+    show(node ? "" : `${value} is not in the tree`, pathTo(value), node);
   },
   remove(value) {
-    show(bst.remove(value) ? `Removed ${value}` : `${value} is not in the tree`);
+    show(bst.remove(value) ? "" : `${value} is not in the tree`);
   },
 };
 
@@ -115,4 +116,3 @@ $("random").addEventListener("click", () => {
 });
 
 build([50, 25, 75, 12, 37, 62, 87, 6, 18, 31, 43, 56, 68, 81, 93]);
-actions.search(43);

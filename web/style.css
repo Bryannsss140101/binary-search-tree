@@ -1,12 +1,14 @@
 :root {
   color-scheme: light dark;
-  --canvas: light-dark(#f5f8ff, #0f1219);
-  --surface: light-dark(#ffffff, #171b24);
-  --border: light-dark(#d5dbe7, #323947);
-  --text: light-dark(#161b26, #e7eaf0);
-  --muted: light-dark(#5b6476, #98a1b2);
-  --accent: light-dark(#2457d6, #7da2ff);
-  --on-accent: light-dark(#ffffff, #0f1219);
+  --canvas: light-dark(#f4f4f2, #181818);
+  --surface: light-dark(#ffffff, #212121);
+  --border: light-dark(#dcdcd8, #383838);
+  --text: light-dark(#222222, #ececec);
+  --muted: light-dark(#66665f, #a3a3a3);
+  --node: light-dark(#ffffff, #2e2e2e);
+  --line: light-dark(#a9a9a2, #5e5e5e);
+  --accent: light-dark(#237a4b, #63c08c);
+  --on-accent: light-dark(#ffffff, #10231a);
   --control: 40px;
   --radius: 6px;
 }
@@ -61,16 +63,16 @@ button.primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--t
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 main { display: flex; flex-direction: column; min-width: 0; padding: 24px 32px; }
-.result { display: flex; justify-content: space-between; gap: 32px; min-height: 26px; }
-#result { font-size: 18px; }
-#info { color: var(--muted); white-space: nowrap; }
+#info { color: var(--muted); text-align: right; }
+#message { color: var(--muted); font-size: 14px; }
+#message:not(:empty) { margin-top: 12px; }
 
-#tree { flex: 0 1 auto; min-height: 0; width: 100%; margin: 24px 0; }
-#values { min-height: 28px; font-size: 20px; text-align: center; word-spacing: .4em; }
-line { stroke: var(--text); stroke-width: 1.5; }
-circle { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
+#tree { flex: 0 1 auto; min-height: 0; width: 100%; margin: 24px auto; }
+#values { min-height: 28px; font-size: 18px; text-align: center; word-spacing: .4em; }
+line { stroke: var(--line); stroke-width: 1.5; }
+circle { fill: var(--node); stroke: var(--line); stroke-width: 1.5; }
 text { fill: var(--text); font-size: 15px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
-.path line, .path circle { stroke: var(--accent); stroke-width: 3; }
+.path line, .path circle { stroke: var(--accent); stroke-width: 2.5; }
 .target circle { fill: var(--accent); }
 .target text { fill: var(--on-accent); }
 
