@@ -16,6 +16,7 @@
 body {
   display: grid;
   grid-template-columns: 320px 1fr;
+  grid-template-rows: minmax(0, 1fr);
   height: 100dvh;
   background: var(--canvas);
   color: var(--text);
