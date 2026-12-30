@@ -1,13 +1,13 @@
 # Binary Search Tree
 
-[![Build](https://github.com/Bryannsss140101/BinarySearchTree/actions/workflows/ci.yml/badge.svg)](https://github.com/Bryannsss140101/BinarySearchTree/actions/workflows/ci.yml)
+[![Build](https://github.com/Bryannsss140101/binary-search-tree/actions/workflows/ci.yml/badge.svg)](https://github.com/Bryannsss140101/binary-search-tree/actions/workflows/ci.yml)
 
 A generic, header-only binary search tree for C++20, with no dependencies beyond the standard library.
 
-**[Live demo](https://bryannsss140101.github.io/BinarySearchTree/)** · **[Documentation](https://github.com/Bryannsss140101/BinarySearchTree/wiki)**
+**[Live demo](https://bryannsss140101.github.io/binary-search-tree/)** · **[Documentation](https://github.com/Bryannsss140101/binary-search-tree/wiki)**
 
 <p align="center">
-  <a href="https://bryannsss140101.github.io/BinarySearchTree/">
+  <a href="https://bryannsss140101.github.io/binary-search-tree/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="img/tree-dark.svg">
       <img src="img/tree-light.svg" alt="Search path to 43 in a binary search tree" width="620">
@@ -56,7 +56,7 @@ The tree does not rebalance itself. The worst case appears when values are inser
 Copy `include/bst` into your project, or add the repository with CMake:
 
 ```cmake
-add_subdirectory(BinarySearchTree)
+add_subdirectory(binary-search-tree)
 target_link_libraries(your_target PRIVATE bst)
 ```
 
